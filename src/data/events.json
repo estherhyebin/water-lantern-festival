@@ -243,19 +243,19 @@
         "pricing": [
           {
             "tier": "Early Bird",
-            "price": 34.99,
+            "price": 32.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Regular",
-            "price": 36.99,
+            "price": 34.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Last Call",
-            "price": 48.99,
+            "price": 36.99,
             "currency": "USD",
             "status": "available"
           },
@@ -336,19 +336,19 @@
         "pricing": [
           {
             "tier": "Early Bird",
-            "price": 34.99,
+            "price": 32.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Regular",
-            "price": 36.99,
+            "price": 34.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Last Call",
-            "price": 40.99,
+            "price": 36.99,
             "currency": "USD",
             "status": "available"
           },
@@ -512,19 +512,19 @@
         "pricing": [
           {
             "tier": "Early Bird",
-            "price": 30.99,
+            "price": 28.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Regular",
-            "price": 34.99,
+            "price": 29.99,
             "currency": "USD",
             "status": "available"
           },
           {
             "tier": "Last Call",
-            "price": 42.99,
+            "price": 30.99,
             "currency": "USD",
             "status": "available"
           },
