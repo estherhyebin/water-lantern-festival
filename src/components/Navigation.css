@@ -96,30 +96,6 @@
   text-shadow: 0.25px 0.25px 4px #fff9e3;
 }
 
-@media (max-width: 1024px) {
-  .navigation__toggle {
-    display: inline-flex;
-  }
-
-  .navigation__list {
-    display: none;
-  }
-
-  .navigation.is-open .navigation__list {
-    display: flex;
-  }
-}
-
-@media (max-width: 1024px) and (min-width: 701px) {
-  .navigation {
-    padding-top: var(--space-3);
-  }
-
-  .navigation__list {
-    padding-top: var(--space-3);
-  }
-}
-
 @media (max-width: 700px) {
   .navigation {
     width: 100%;
@@ -131,6 +107,14 @@
     top: calc((var(--logo-height) - var(--leading-tight)) / 2);
     right: 0;
     display: inline-flex;
+  }
+
+  .navigation__list {
+    display: none;
+  }
+
+  .navigation.is-open .navigation__list {
+    display: flex;
   }
 
   .navigation__toggle:hover,

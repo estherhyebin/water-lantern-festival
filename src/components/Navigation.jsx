@@ -9,7 +9,7 @@ const items = [
   { label: 'Contact', href: '#contact' },
 ]
 
-const COLLAPSED_QUERY = '(max-width: 1024px)'
+const COLLAPSED_QUERY = '(max-width: 700px)'
 
 function Navigation({ activeHref }) {
   const [open, setOpen] = useState(false)
