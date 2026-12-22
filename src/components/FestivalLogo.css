@@ -1,7 +1,7 @@
 .festival-logo {
   display: block;
-  width: 110px;
-  height: 81px;
+  width: var(--logo-width);
+  height: var(--logo-height);
   overflow: visible;
   flex-shrink: 0;
   filter: drop-shadow(0 0 0 transparent);
@@ -58,8 +58,8 @@ html.is-safari .festival-logo:hover .festival-logo__glow {
 
 html.is-safari .festival-logo__glow img,
 html.is-safari .festival-logo > img {
-  width: 110px;
-  height: 81px;
+  width: var(--logo-width);
+  height: var(--logo-height);
 }
 
 html.is-safari .festival-logo > img {

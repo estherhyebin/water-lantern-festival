@@ -13,7 +13,8 @@
   align-items: flex-start;
   gap: var(--layout-gap);
   width: 100%;
-  padding: var(--content-pad-top) 0 96px var(--content-pad-left);
+  padding: var(--content-pad-top) var(--content-pad-right)
+    var(--content-pad-bottom) var(--content-pad-left);
   overflow: visible;
 }
 
@@ -192,22 +193,31 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .faq__content {
+    width: min(451px, 100%);
+  }
+}
+
+@media (max-width: 700px) {
   .faq__main {
     flex-direction: column;
-    padding: var(--space-10) var(--space-4) 0;
-    gap: var(--space-8);
+    gap: var(--layout-gap);
+  }
+
+  .faq .brand {
+    position: relative;
   }
 
   .faq__content {
     flex: 1 1 auto;
     width: 100%;
     max-width: 451px;
-    gap: var(--space-8);
+    gap: var(--stack-gap);
   }
 
   .faq__list {
-    gap: var(--space-7);
+    gap: var(--list-gap);
   }
 }
 

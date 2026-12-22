@@ -29,7 +29,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .crossfade-gallery {
     width: 100%;
   }

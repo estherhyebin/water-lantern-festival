@@ -2,7 +2,7 @@
   font-family: 'Libre Caslon Condensed';
   src: url('./assets/fonts/LibreCaslonCondensed-VariableFont_wght.ttf')
     format('truetype');
-  font-weight: 400 700;
+  font-weight: 400 500 600 700;
   font-style: normal;
   font-display: swap;
 }
@@ -11,7 +11,7 @@
   font-family: 'Libre Caslon Condensed';
   src: url('./assets/fonts/LibreCaslonCondensed-Italic-VariableFont_wght.ttf')
     format('truetype');
-  font-weight: 400 700;
+  font-weight: 400 500 600 700;
   font-style: italic;
   font-display: swap;
 }

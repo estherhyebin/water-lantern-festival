@@ -16,7 +16,8 @@
   gap: var(--layout-gap);
   min-height: 0;
   width: 100%;
-  padding: var(--content-pad-top) 0 0 var(--content-pad-left);
+  padding: var(--content-pad-top) var(--content-pad-right)
+    var(--content-pad-bottom) var(--content-pad-left);
   overflow: hidden;
 }
 
@@ -27,6 +28,7 @@
   grid-template-rows: minmax(0, 1fr);
   align-self: stretch;
   width: min(440px, 100%);
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
@@ -132,7 +134,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   /* Match first country row to first nav link (logo height + link inset) */
-  padding-top: calc(81px + 2px);
+  padding-top: calc(var(--logo-height) + 2px);
   padding-right: var(--space-10);
   padding-bottom: calc(var(--space-12) + var(--space-6));
   scrollbar-width: none;
@@ -403,11 +405,22 @@ button.find-row.find-row--muted:hover::before {
   border: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .find-event__browser,
+  .find-event__browser--detail,
+  .find-event__browser--checkout {
+    width: min(100%, 520px);
+  }
+
+  .find-event__list {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
   .find-event__main {
     flex-direction: column;
-    padding: var(--space-10) var(--space-4) 0;
-    gap: var(--space-8);
+    gap: var(--layout-gap);
   }
 
   .find-event:has(.find-event__browser--detail) .find-event__main {
@@ -416,18 +429,25 @@ button.find-row.find-row--muted:hover::before {
 
   .find-event:has(.find-event__browser--detail) .brand,
   .find-event__browser--detail {
-    padding-top: calc(var(--page-pad) + 48px);
+    padding-top: calc(var(--page-pad) + var(--content-pad-top));
   }
 
-  .find-event__browser {
-    width: min(100%, 400px);
+  .find-event__browser,
+  .find-event__browser--detail,
+  .find-event__browser--checkout {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
   }
 
   .find-event__list {
     width: 100%;
+    max-width: 100%;
+    padding-right: var(--space-6);
   }
 
   .event-search,
+  .find-event__browser .event-search,
   .find-tickets {
     width: 100%;
   }

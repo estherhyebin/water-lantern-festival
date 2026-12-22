@@ -15,4 +15,12 @@
   letter-spacing: var(--tracking-body);
   color: var(--color-cream);
   white-space: pre-line;
+  max-width: 28em;
+}
+
+@media (max-width: 700px) {
+  .hero-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

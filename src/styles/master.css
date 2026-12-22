@@ -17,6 +17,7 @@
     'Times New Roman', serif;
 
   /* Type sizes — change these to resize text site-wide */
+  --text-small: 14px;
   --text-body: 16px;
   --text-heading: 20px;
   --text-display: 24px;
@@ -29,7 +30,7 @@
 
   /* Letter spacing */
   --tracking-none: 0;
-  --tracking-body: .32px;
+  --tracking-body: 0.24px;
   --tracking-heading: 0.48px;
 
   /* Font weights — Libre Caslon Condensed only includes these four,
@@ -53,18 +54,26 @@
   --space-11: 64px;
   --space-12: 96px;
 
-  /* Layout — page chrome and shared section spacing */
+  /* Layout — page chrome and shared section spacing.
+     Desktop defaults; tablet and mobile override the values below. */
   --page-pad: var(--space-5);
   --content-pad-top: 10vh;
   --content-pad-left: 12vw;
-  --content-gap: var(--space-12);
+  --content-pad-right: 12vw;
+  --content-pad-bottom: var(--space-12);
+  --content-gap: 168px;
   --menu-indent: 112px;
-  --menu-gap: var(--space-2);
+  --menu-gap: var(--space-1);
   /* Scales with viewport; ~200px on wide screens, tighter on small ones */
   --layout-gap: clamp(64px, 18vw, 200px);
   --stack-gap: 59px;
   --list-gap: 39px;
   --section-pad-bottom: var(--space-12);
+  --logo-width: 110px;
+  --logo-height: 81px;
+  --lantern-stage: 240px;
+  --ornament-size: 32px;
+  --ornament-inset: var(--space-4);
 
   /* Shared UI */
   --border-hairline: 0.8px;
@@ -72,4 +81,46 @@
     0 0 16px rgba(255, 246, 213, 0.28);
   --glow-cream-soft: 0 0 8px rgba(255, 246, 213, 0.35),
     0 0 16px rgba(255, 246, 213, 0.18);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --page-pad: var(--space-4);
+    --content-pad-top: clamp(32px, 6vh, 64px);
+    --content-pad-left: clamp(24px, 5vw, 48px);
+    --content-pad-right: clamp(24px, 5vw, 48px);
+    --content-pad-bottom: var(--space-11);
+    --content-gap: clamp(64px, 10vh, 120px);
+    --menu-indent: 72px;
+    --layout-gap: clamp(40px, 6vw, 80px);
+    --stack-gap: var(--space-9);
+    --list-gap: var(--space-8);
+    --section-pad-bottom: var(--space-11);
+    --logo-width: 100px;
+    --logo-height: 74px;
+    --lantern-stage: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  :root {
+    --page-pad: var(--space-4);
+    --content-pad-top: var(--space-8);
+    --content-pad-left: var(--space-4);
+    --content-pad-right: var(--space-4);
+    --content-pad-bottom: var(--space-10);
+    --content-gap: var(--space-10);
+    --menu-indent: 0px;
+    --layout-gap: var(--space-8);
+    --stack-gap: var(--space-8);
+    --list-gap: var(--space-7);
+    --section-pad-bottom: var(--space-10);
+    --logo-width: 88px;
+    --logo-height: 65px;
+    --lantern-stage: 160px;
+    --ornament-size: 24px;
+    --ornament-inset: var(--space-3);
+  }
 }

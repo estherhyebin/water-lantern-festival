@@ -6,30 +6,30 @@
 .corner-ornaments__mark {
   position: fixed;
   z-index: 2;
-  width: 32px;
-  height: 32px;
+  width: var(--ornament-size);
+  height: var(--ornament-size);
   overflow: clip;
   pointer-events: none;
 }
 
 .corner-ornaments__mark--tl {
-  top: 16px;
-  left: 16px;
+  top: var(--ornament-inset);
+  left: var(--ornament-inset);
 }
 
 .corner-ornaments__mark--tr {
-  top: 16px;
-  right: 16px;
+  top: var(--ornament-inset);
+  right: var(--ornament-inset);
 }
 
 .corner-ornaments__mark--bl {
-  bottom: 16px;
-  left: 16px;
+  bottom: var(--ornament-inset);
+  left: var(--ornament-inset);
 }
 
 .corner-ornaments__mark--br {
-  bottom: 16px;
-  right: 16px;
+  bottom: var(--ornament-inset);
+  right: var(--ornament-inset);
 }
 
 .corner-ornaments__mark img {

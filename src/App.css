@@ -22,7 +22,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--content-gap);
-  padding: var(--content-pad-top) 0 0 var(--content-pad-left);
+  padding: var(--content-pad-top) var(--content-pad-right)
+    var(--content-pad-bottom) var(--content-pad-left);
   min-height: 0;
 }
 
@@ -30,6 +31,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .brand {
+    position: relative;
+    width: 100%;
+  }
 }
 
 .page--find,
@@ -71,6 +80,24 @@
 
 .page--wish .lanterns {
   display: none;
+}
+
+@media (max-width: 700px) {
+  .page {
+    overflow-x: clip;
+  }
+
+  .page:not(.page--find):not(.page--wish):not(.page--about):not(.page--faq):not(
+      .page--contact
+    ) {
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .home-content {
+    flex: 1 1 auto;
+    min-height: min-content;
+  }
 }
 
 .ascii-ripple {

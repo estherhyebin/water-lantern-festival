@@ -73,7 +73,7 @@
   /* Align place bottom with “Find an event” nav link bottom.
      Target = logo (81) + link inset + link height, minus back control + flex gap + place height. */
   margin-top: calc(
-    81px + ((var(--leading-body) - var(--leading-tight)) / 2) +
+    var(--logo-height) + ((var(--leading-body) - var(--leading-tight)) / 2) +
       var(--leading-tight) - 22px - var(--space-9) - var(--leading-display)
   );
 }
@@ -175,10 +175,20 @@
   line-height: var(--leading-body);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .event-detail {
+    width: min(420px, 100%);
+  }
+}
+
+@media (max-width: 700px) {
   .event-detail {
     width: 100%;
     max-width: 400px;
+  }
+
+  .event-detail__place {
+    margin-top: 0;
   }
 
   .event-detail__dates {

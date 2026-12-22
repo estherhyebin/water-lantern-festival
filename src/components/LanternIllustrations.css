@@ -11,12 +11,12 @@
 /* Edit .lanterns for the whole group; edit --back / --mid / --front for each. */
 .lanterns {
   position: absolute;
-  right: auto;
-  left: 68vw;
+  right: var(--content-pad-right);
+  left: auto;
   top: auto;
   bottom: 12vh;
-  width: 240px;
-  height: 240px;
+  width: var(--lantern-stage);
+  height: var(--lantern-stage);
   pointer-events: none;
   z-index: 3;
 }
@@ -246,7 +246,7 @@ html.is-safari .lantern--front:hover .lantern__glow {
   pointer-events: none;
   /* Contact link bottom: page pad + content pad + logo + nav strides */
   --find-nav-contact-bottom: calc(
-    var(--page-pad) + var(--content-pad-top) + 81px +
+    var(--page-pad) + var(--content-pad-top) + var(--logo-height) +
       ((var(--leading-body) - var(--leading-tight)) / 2) +
       4 * (var(--leading-body) + var(--menu-gap)) + var(--leading-tight)
   );
@@ -269,9 +269,9 @@ html.is-safari .lantern--front:hover .lantern__glow {
   top: auto;
   right: auto;
   bottom: 18vh;
-  left: 12vw;
-  width: calc(240px * 0.40);
-  height: calc(240px * 0.40);
+  left: var(--content-pad-left);
+  width: calc(var(--lantern-stage) * 0.40);
+  height: calc(var(--lantern-stage) * 0.40);
   opacity: 0.64;
 }
 
@@ -280,9 +280,9 @@ html.is-safari .lantern--front:hover .lantern__glow {
   top: auto;
   right: auto;
   bottom: 12vh;
-  left: 15vw;
-  width: calc(240px * 0.44);
-  height: calc(240px * 0.44);
+  left: calc(var(--content-pad-left) + 3vw);
+  width: calc(var(--lantern-stage) * 0.44);
+  height: calc(var(--lantern-stage) * 0.44);
 }
 
 /* FIND — right back (farther / behind on the right) */
@@ -290,9 +290,9 @@ html.is-safari .lantern--front:hover .lantern__glow {
   top: auto;
   left: auto;
   bottom: calc(var(--find-right-front-bottom) + var(--find-right-stack-offset));
-  right: 12vw;
-  width: calc(240px * 0.40);
-  height: calc(240px * 0.40);
+  right: var(--content-pad-right);
+  width: calc(var(--lantern-stage) * 0.40);
+  height: calc(var(--lantern-stage) * 0.40);
   opacity: 0.48;
   z-index: 1;
 }
@@ -302,9 +302,9 @@ html.is-safari .lantern--front:hover .lantern__glow {
   top: auto;
   left: auto;
   bottom: var(--find-right-front-bottom);
-  right: 14vw;
-  width: calc(240px * 0.44);
-  height: calc(240px * 0.44);
+  right: calc(var(--content-pad-right) + 2vw);
+  width: calc(var(--lantern-stage) * 0.44);
+  height: calc(var(--lantern-stage) * 0.44);
   z-index: 2;
 }
 
@@ -368,19 +368,24 @@ html.is-safari .lantern--front:hover .lantern__glow {
   opacity: 0.5;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .lanterns {
+    bottom: 8vh;
+  }
+}
+
+@media (max-width: 700px) {
+  .lanterns {
+    right: var(--content-pad-right);
+    bottom: 6vh;
+  }
+
   .lanterns--find .lantern--back,
   .lanterns--find .lantern--front,
   .lanterns--find .lantern--right-back,
   .lanterns--find .lantern--right-front {
-    opacity: 0.45;
-  }
-
-  .lanterns--checkout .lantern--back,
-  .lanterns--checkout .lantern--front,
-  .lanterns--checkout .lantern--right-back,
-  .lanterns--checkout .lantern--right-front {
-    opacity: 0.32;
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
