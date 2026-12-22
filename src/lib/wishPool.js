@@ -89,11 +89,49 @@ export function mergeWish(pool, wish) {
   return [wish, ...without]
 }
 
-export function topsForLanes(fieldHeight, laneCount = ACTIVE_WISH_COUNT, gap = WISH_GAP) {
+export function topsForLanes(
+  fieldHeight,
+  laneCount = ACTIVE_WISH_COUNT,
+  gap = WISH_GAP,
+  laneHeights = null,
+) {
   const count = Math.max(1, laneCount)
-  const usable = Math.max(0, fieldHeight - gap)
-  const band = usable / count
-  return Array.from({ length: count }, (_, lane) => gap + lane * band)
+  if (!laneHeights) {
+    const usable = Math.max(0, fieldHeight - gap)
+    const band = usable / count
+    return Array.from({ length: count }, (_, lane) => gap + lane * band)
+  }
+
+  const heights = Array.from({ length: count }, (_, lane) =>
+    Math.max(0, Number(laneHeights[lane]) || 0),
+  )
+  const used = heights.reduce((sum, height) => sum + height, 0)
+  const minGap = 4
+  let spacing = gap
+  let extra = 0
+  const packed = used + gap * (count + 1)
+
+  if (packed <= fieldHeight) {
+    extra = (fieldHeight - packed) / (count + 1)
+  } else if (used + minGap * (count + 1) <= fieldHeight) {
+    spacing = (fieldHeight - used) / (count + 1)
+  } else {
+    spacing = minGap
+  }
+
+  const tops = []
+  let y = spacing + extra
+  for (let lane = 0; lane < count; lane += 1) {
+    tops.push(y)
+    y += heights[lane] + spacing + extra
+  }
+
+  const lastBottom = tops[count - 1] + heights[count - 1]
+  if (lastBottom > fieldHeight) {
+    const shift = lastBottom - fieldHeight
+    return tops.map((top) => Math.max(0, top - shift))
+  }
+  return tops
 }
 
 export const WISH_BASE_OPACITY = 0.62

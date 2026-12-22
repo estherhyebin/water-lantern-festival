@@ -16,7 +16,7 @@
   min-height: 0;
   width: 100%;
   padding: var(--content-pad-top) var(--content-pad-right)
-    var(--content-pad-bottom) var(--content-pad-left);
+    0 var(--content-pad-left);
   overflow: hidden;
 }
 

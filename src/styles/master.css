@@ -64,8 +64,8 @@
   --content-gap: 168px;
   --menu-indent: 112px;
   --menu-gap: var(--space-1);
-  /* Scales with viewport; ~200px on wide screens, tighter on small ones */
-  --layout-gap: clamp(64px, 18vw, 200px);
+  /* Scales with viewport and stays smaller than the 12vw side margin */
+  --layout-gap: clamp(48px, 8vw, 128px);
   --stack-gap: 59px;
   --list-gap: 39px;
   --section-pad-bottom: var(--space-12);
@@ -93,7 +93,7 @@
     --content-pad-bottom: var(--space-11);
     --content-gap: clamp(64px, 10vh, 120px);
     --menu-indent: 72px;
-    --layout-gap: clamp(40px, 6vw, 80px);
+    --layout-gap: clamp(32px, 4vw, 40px);
     --stack-gap: var(--space-9);
     --list-gap: var(--space-8);
     --section-pad-bottom: var(--space-11);

@@ -25,7 +25,7 @@ function readBrandZone() {
   return brandZone
 }
 
-export default function Wish({ slot, top, maxHeight, reducedMotion, onFinished }) {
+export default function Wish({ slot, top, reducedMotion, onFinished }) {
   const nodeRef = useRef(null)
   const slotRef = useRef(slot)
 
@@ -79,7 +79,7 @@ export default function Wish({ slot, top, maxHeight, reducedMotion, onFinished }
       className="wish"
       tabIndex={0}
       data-lane={slot.lane}
-      style={{ top, maxHeight }}
+      style={{ top }}
     >
       {slot.wish.text}
     </p>

@@ -32,7 +32,6 @@ export default function WishField({ incomingWish = null, onStatus }) {
   const shownTextsRef = useRef(new Set())
   const [laneLayout, setLaneLayout] = useState({
     tops: topsForLanes(480),
-    maxHeight: 64,
   })
 
   function markShown(wish) {
@@ -46,9 +45,16 @@ export default function WishField({ incomingWish = null, onStatus }) {
     if (!field) return
     const height = field.clientHeight
     if (height <= 0) return
+    const laneHeights = Array.from({ length: ACTIVE_WISH_COUNT }, () => 0)
+    for (const node of field.querySelectorAll('.wish')) {
+      const lane = Number(node.dataset.lane)
+      if (!Number.isInteger(lane) || lane < 0 || lane >= laneHeights.length) {
+        continue
+      }
+      laneHeights[lane] = Math.max(laneHeights[lane], node.scrollHeight)
+    }
     setLaneLayout({
-      tops: topsForLanes(height),
-      maxHeight: Math.max(36, height / ACTIVE_WISH_COUNT - WISH_GAP),
+      tops: topsForLanes(height, ACTIVE_WISH_COUNT, WISH_GAP, laneHeights),
     })
   }, [])
 
@@ -80,7 +86,7 @@ export default function WishField({ incomingWish = null, onStatus }) {
 
   useLayoutEffect(() => {
     updateLaneLayout()
-  }, [slots.length, updateLaneLayout])
+  }, [slots, updateLaneLayout])
 
   useEffect(() => {
     slotsRef.current = slots
@@ -211,7 +217,6 @@ export default function WishField({ incomingWish = null, onStatus }) {
           key={slot.key}
           slot={slot}
           top={laneLayout.tops[slot.lane] ?? 0}
-          maxHeight={laneLayout.maxHeight}
           reducedMotion={reducedMotion}
           onFinished={recycleLane}
         />

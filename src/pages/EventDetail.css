@@ -1,4 +1,5 @@
 .event-detail {
+  --event-detail-back-hang: calc(6.8003px + var(--space-3));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -42,6 +43,7 @@
 
 .event-detail__back {
   gap: var(--space-3);
+  margin-left: calc(-1 * var(--event-detail-back-hang));
   padding: 0 var(--space-4) 0 0;
   border-color: var(--color-cream);
   color: var(--color-cream);
@@ -63,12 +65,12 @@
   color: var(--color-cream);
   font-family: var(--font-serif);
   font-style: normal;
-  font-weight: var(--weight-semibold);
   font-synthesis: none;
 }
 
 .event-detail__place {
   font-size: var(--text-display);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-display);
   /* Align place bottom with “Find an event” nav link bottom.
      Target = logo (81) + link inset + link height, minus back control + flex gap + place height. */
@@ -80,6 +82,7 @@
 
 .event-detail__heading {
   font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-display);
 }
 
@@ -111,6 +114,7 @@
 }
 
 .event-detail__lede {
+  font-style: italic;
   line-height: var(--text-body);
 }
 
