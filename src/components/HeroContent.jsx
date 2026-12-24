@@ -12,6 +12,10 @@ function HeroContent() {
         <br />
         and moments you&apos;ll carry forever.
       </p>
+      <a className="hero-content__tickets" href="#find-an-event">
+        <span className="hero-content__tickets-text">Buy your tickets</span>
+        {' →'}
+      </a>
     </div>
   )
 }

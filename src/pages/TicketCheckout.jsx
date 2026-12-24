@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import backArrow from '../assets/figma/back-arrow.svg'
 import QuantitySelect from '../components/QuantitySelect.jsx'
 import {
   TICKET_OFFERS,
@@ -8,9 +7,8 @@ import {
   formatMoney,
 } from '../data/ticketOffers.js'
 import {
-  formatEventWhen,
+  formatEventWhenShort,
   loadCart,
-  locationLabel,
   payHash,
   saveCart,
 } from './findRoute.js'
@@ -22,8 +20,7 @@ export default function TicketCheckout({ event, date, onBack }) {
   })
 
   const selectedDate = (event.dates || []).find((item) => item.date === date)
-  const when = formatEventWhen(date, selectedDate?.startTime)
-  const place = locationLabel(event)
+  const when = formatEventWhenShort(date, selectedDate?.startTime)
   const totalCents = useMemo(() => cartTotalCents(quantities), [quantities])
   const canCheckout = totalCents > 0
 
@@ -42,23 +39,24 @@ export default function TicketCheckout({ event, date, onBack }) {
 
   return (
     <div className="ticket-checkout">
-      <button type="button" className="ticket-checkout__back" onClick={onBack}>
-        <img
-          src={backArrow}
-          alt=""
-          width={6.8003}
-          height={22}
-          className="ticket-checkout__back-arrow"
-        />
-        {place || 'Back'}
+      <button
+        type="button"
+        className="ticket-checkout__back"
+        onClick={onBack}
+        aria-label={when ? `Back to event detail, ${when}` : 'Back to event detail'}
+      >
+        <span className="ticket-checkout__back-arrow" aria-hidden="true">
+          ←
+        </span>
+        <span className="ticket-checkout__back-text">{when || 'Back'}</span>
       </button>
 
-      {when ? <h1 className="ticket-checkout__when">{when}</h1> : null}
+      <h1 className="ticket-checkout__title">{when || 'Tickets'}</h1>
 
       {TICKET_OFFERS.map((offer) => (
         <div key={offer.id} className="ticket-offer">
           <div className="ticket-offer__copy">
-            <h2 className="ticket-offer__name">{offer.name}</h2>
+            <h2 className="ticket-offer__name">{`[\u00A0\u00A0${offer.name}\u00A0\u00A0]`}</h2>
             <p className="ticket-offer__description">
               {offer.descriptionLines.map((line, index) => (
                 <span key={line}>

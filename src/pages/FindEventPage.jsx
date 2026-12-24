@@ -73,6 +73,8 @@ function TextRow({
     .filter(Boolean)
     .join(' ')
 
+  const label = country ? `[\u00A0\u00A0${children}\u00A0\u00A0]` : children
+
   if (onClick) {
     return (
       <button
@@ -81,12 +83,18 @@ function TextRow({
         onClick={onClick}
         aria-expanded={expanded ? true : undefined}
       >
-        {children}
+        {city ? (
+          <span className="find-row__city-label">
+            <span className="find-row__city-text">{label}</span>
+          </span>
+        ) : (
+          label
+        )}
       </button>
     )
   }
 
-  return <p className={className}>{children}</p>
+  return <p className={className}>{label}</p>
 }
 
 function sameName(a, b) {
@@ -279,6 +287,20 @@ export default function FindEventPage({ brand }) {
     return loadCart(selectedEvent.id, route.date) || emptyQuantities()
   }, [selectedEvent, route.date, route.view])
   const normalizedQuery = query.trim().toLowerCase()
+
+  useEffect(() => {
+    if (selectedEvent || !expandedState) return undefined
+
+    function onPointerDown(event) {
+      const list = document.querySelector('.find-event__list')
+      if (list && !list.contains(event.target)) {
+        setExpandedState(null)
+      }
+    }
+
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [selectedEvent, expandedState])
 
   useEffect(() => {
     if (route.eventId && !selectedEvent) {

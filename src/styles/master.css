@@ -1,0 +1,144 @@
+/*
+  Master design tokens for the Water Lantern Festival site.
+  Change values here to update type, color, spacing, and shared UI
+  across every page. Page CSS files should use these variables.
+*/
+
+:root {
+  /* Color */
+  --color-cream: #fff6d5;
+  --color-grad-start: #44617b;
+  --color-grad-mid: #2d4142;
+  --color-grad-end: #16160e;
+  --color-wish: #b4c6d8;
+
+  /* Font family */
+  --font-serif: 'Libre Caslon Condensed', 'Cormorant Garamond', Georgia,
+    'Times New Roman', serif;
+
+  /* Type sizes — change these to resize text site-wide */
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-heading: 20px;
+  --text-display: 20px;
+
+  /* Line heights that pair with the type sizes above */
+  --leading-tight: 20px;
+  --leading-body: 24px;
+  --leading-display: 28px;
+  --leading-ratio: 1.35;
+
+  /* Letter spacing */
+  --tracking-none: 0;
+  --tracking-body: 0;
+  --tracking-heading: 0.48px;
+
+  /* Font weights — Libre Caslon Condensed only includes these four,
+     plus the same four as italics (use font-style: italic). */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing scale — use for gaps, padding, and margins */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 96px;
+
+  /* Layout — page chrome and shared section spacing.
+     Desktop defaults; tablet and mobile override the values below. */
+  --page-pad: var(--space-5);
+  --content-pad-top: 10vh;
+  --content-pad-left: 12vw;
+  --content-pad-right: 12vw;
+  --content-pad-bottom: var(--space-12);
+  --content-gap: var(--space-12);
+  --logo-scale: 0.9;
+  --menu-indent: calc(var(--logo-width) * var(--logo-scale) + 2px);
+  --menu-gap: var(--space-1);
+  /* Scales with viewport and stays smaller than the 12vw side margin */
+  --layout-gap: clamp(48px, 8vw, 128px);
+  --stack-gap: 59px;
+  --list-gap: 39px;
+  --section-pad-bottom: var(--space-12);
+  --logo-width: 100px;
+  --logo-height: 74px;
+  --lantern-stage: 240px;
+  --ornament-size: 32px;
+  --ornament-inset: var(--space-4);
+
+  /* Grain — generated noise overlay on every page.
+     --grain-size is the speck size (smaller = finer grain).
+     --grain-density is how often speckles appear (0–1).
+     --grain-opacity is how strong the texture reads.
+     --grain-blend: overlay / soft-light / multiply / lighten / screen. */
+  --grain-size: .32px;
+  --grain-density: 0.48;
+  --grain-opacity: 0.32;
+  --grain-color: #c8c2b4;
+  --grain-blend: overlay;
+
+  /* Background photo — sits under grain and page content.
+     Blend: lighten / screen / plus-lighter / hard-light / plus-darker. */
+  --bg-photo-opacity: 0.16;
+  --bg-photo-blur: 8px;
+  --bg-photo-blend: soft-light;
+
+  /* Shared UI */
+  --border-hairline: 0.8px;
+  --glow-cream: 0 0 8px rgba(255, 246, 213, 0.55),
+    0 0 16px rgba(255, 246, 213, 0.28);
+  --glow-cream-soft: 0 0 8px rgba(255, 246, 213, 0.35),
+    0 0 16px rgba(255, 246, 213, 0.18);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --page-pad: var(--space-4);
+    --content-pad-top: clamp(32px, 6vh, 64px);
+    --content-pad-left: clamp(24px, 5vw, 48px);
+    --content-pad-right: clamp(24px, 5vw, 48px);
+    --content-pad-bottom: var(--space-11);
+    --content-gap: clamp(64px, 10vh, 120px);
+    --menu-indent: calc(72px * var(--logo-scale));
+    --layout-gap: clamp(32px, 4vw, 40px);
+    --stack-gap: var(--space-9);
+    --list-gap: var(--space-8);
+    --section-pad-bottom: var(--space-11);
+    --logo-width: 100px;
+    --logo-height: 74px;
+    --lantern-stage: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  :root {
+    --page-pad: var(--space-4);
+    --content-pad-top: var(--space-8);
+    --content-pad-left: var(--space-4);
+    --content-pad-right: var(--space-4);
+    --content-pad-bottom: var(--space-10);
+    --content-gap: var(--space-10);
+    --menu-indent: 0px;
+    --layout-gap: var(--space-8);
+    --stack-gap: var(--space-8);
+    --list-gap: var(--space-7);
+    --section-pad-bottom: var(--space-10);
+    --logo-width: 88px;
+    --logo-height: 65px;
+    --lantern-stage: 160px;
+    --ornament-size: 24px;
+    --ornament-inset: var(--space-3);
+  }
+}

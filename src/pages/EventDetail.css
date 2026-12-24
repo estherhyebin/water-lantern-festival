@@ -1,10 +1,11 @@
 .event-detail {
+  --event-detail-back-hang: calc(0.553em + var(--space-3));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
+  gap: var(--space-9);
   width: min(420px, 100%);
-  padding-bottom: 96px;
+  padding-bottom: var(--section-pad-bottom);
 }
 
 .event-detail__back,
@@ -36,48 +37,92 @@
 .event-detail__maps:focus-visible {
   transform: translateX(12px);
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
   outline: none;
 }
 
+.event-detail__back-text {
+  position: relative;
+  display: inline-flex;
+  gap: 0.35em;
+}
+
+.event-detail__back-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-cream);
+  transform: scaleX(0) scaleY(0.8);
+  transform-origin: left bottom;
+  transition: transform 250ms ease-out;
+  pointer-events: none;
+}
+
+.event-detail__back:hover .event-detail__back-text::after,
+.event-detail__back:focus-visible .event-detail__back-text::after {
+  transform: scaleX(1) scaleY(0.8);
+}
+
 .event-detail__back {
-  gap: 12px;
-  padding: 8px 16px 8px 0;
-  font-size: 16px;
+  gap: var(--space-3);
+  margin-left: calc(-1 * var(--event-detail-back-hang));
+  padding: 0 var(--space-4) 0 0;
+  border-color: var(--color-cream);
+  color: var(--color-cream);
+  font-size: var(--text-small);
   font-style: normal;
-  font-weight: 400;
-  line-height: 1.35;
+  font-weight: var(--weight-regular);
+  line-height: var(--text-heading);
 }
 
 .event-detail__back-arrow {
-  width: 6.8003px;
-  height: 22px;
   flex-shrink: 0;
+  font-size: inherit;
+  line-height: 1;
 }
 
-.event-detail__place,
+.event-detail__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .event-detail__heading {
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 28px;
+  font-style: normal;
   font-synthesis: none;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
 }
 
 .event-detail__section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
 }
 
 .event-detail__section--tickets {
-  gap: 4px;
+  gap: var(--space-1);
+  /* Align Tickets baseline with the “Find an event” nav link. */
+  margin-top: calc(
+    var(--logo-height) + (var(--logo-height) * (var(--logo-scale) - 1)) +
+      (var(--leading-body) - var(--leading-tight) - 1px) - var(--text-heading) - var(--space-9)
+  );
 }
 
 .event-detail__lede,
@@ -87,20 +132,30 @@
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  font-size: var(--text-small);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
+}
+
+.event-detail__lede {
+  font-style: italic;
+  line-height: var(--leading-tight);
+  /* Tickets heading matches Find an event; this extra 4px plus the 4px
+     section gap puts the lede on the Write a wish baseline. */
+  margin-top: var(--space-1);
 }
 
 .event-detail__dates {
   display: flex;
   flex-wrap: wrap;
-  gap: 36px;
+  gap: var(--space-10);
   align-items: flex-start;
-  margin-top: 4px;
+  /* Saturday is 16/24; About us is 14/20. Dates start on the About us
+     line-box top, so a 1px offset puts the two baselines together. */
+  margin-top: 1px;
 }
 
 .event-detail__date {
@@ -108,13 +163,13 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  padding: 10px 0;
-  border-bottom: 0.8px solid var(--color-cream);
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  padding: 0 0 10px;
+  border-bottom: var(--border-hairline) solid var(--color-cream);
+  font-size: var(--text-small);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
   white-space: nowrap;
 }
 
@@ -129,8 +184,16 @@
 }
 
 .event-detail__date-day {
-  font-weight: 600;
-  font-style: italic;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  line-height: var(--leading-body);
+}
+
+.event-detail__date-meta {
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
 }
 
 .event-detail__address {
@@ -139,11 +202,34 @@
 }
 
 .event-detail__maps {
-  font-size: 16px;
+  font-size: var(--text-small);
   font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.event-detail__maps-text {
+  position: relative;
+}
+
+.event-detail__maps-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-cream);
+  transform: scaleX(0) scaleY(0.8);
+  transform-origin: left bottom;
+  transition: transform 250ms ease-out;
+  pointer-events: none;
+}
+
+.event-detail__maps:hover .event-detail__maps-text::after,
+.event-detail__maps:focus-visible .event-detail__maps-text::after {
+  transform: scaleX(1) scaleY(0.8);
 }
 
 .event-detail__schedule {
@@ -153,17 +239,45 @@
 }
 
 .event-detail__schedule li {
-  line-height: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  line-height: var(--leading-body);
 }
 
-@media (max-width: 900px) {
+@media (prefers-reduced-motion: reduce) {
+  .event-detail__back,
+  .event-detail__back-text::after,
+  .event-detail__maps,
+  .event-detail__maps-text::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .event-detail {
+    width: min(420px, 100%);
+  }
+}
+
+@media (max-width: 700px) {
   .event-detail {
     width: 100%;
     max-width: 400px;
   }
 
+  .event-detail__section--tickets {
+    margin-top: 0;
+  }
+
+  .event-detail__lede {
+    margin-top: 0;
+  }
+
   .event-detail__dates {
-    gap: 24px;
+    gap: var(--space-6);
+    margin-top: var(--space-1);
   }
 
   .event-detail__date {

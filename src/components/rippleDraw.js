@@ -29,15 +29,19 @@ export function drawRipple(p, ripple, others) {
     ? 90
     : (ripple.opacity ?? 165) * fadeIn * fadeOut
 
-  const ringCount = 5
-  const ringSpacing = Math.max(5, radius * 0.5)
+  const ringCount = ripple.ringCount ?? 5
+  const spacingFactor =
+    ripple.ringSpacingFactor ?? (ripple.ringCount ? 1 / ripple.ringCount : 0.5)
+  const ringSpacing =
+    ripple.ringSpacing ?? Math.max(5, radius * spacingFactor)
+  const ringOpacities = ripple.ringOpacities ?? [1, 0.58, 0.28]
 
   for (let ring = 0; ring < ringCount; ring += 1) {
     const r = radius - ring * ringSpacing
     if (r <= 7) continue
 
     const ringOpacity =
-      opacity * [1, 0.58, 0.28][ring]
+      opacity * (ringOpacities[ring] ?? 0.16)
 
     drawWaterRing(
       p,

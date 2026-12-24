@@ -1,5 +1,6 @@
 .faq {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
@@ -11,9 +12,10 @@
   display: flex;
   flex: 1 0 auto;
   align-items: flex-start;
-  gap: min(126px, 8vw);
+  gap: var(--layout-gap);
   width: 100%;
-  padding: var(--content-pad-top) 0 96px var(--content-pad-left);
+  padding: var(--content-pad-top) var(--content-pad-right)
+    var(--content-pad-bottom) var(--content-pad-left);
   overflow: visible;
 }
 
@@ -28,7 +30,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 59px;
+  gap: var(--stack-gap);
   width: min(451px, 100%);
   overflow: visible;
 }
@@ -37,11 +39,11 @@
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: var(--text-heading);
   font-style: normal;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: 0.48px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-heading);
   font-synthesis: none;
 }
 
@@ -49,21 +51,21 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 39px;
+  gap: var(--list-gap);
   width: 100%;
 }
 
 .faq-item {
   width: 100%;
-  padding-bottom: 12px;
-  border-bottom: 0.8px solid var(--color-cream);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--color-cream);
 }
 
 .faq-item__button {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   width: 100%;
   margin: 0;
   padding: 0;
@@ -95,15 +97,15 @@
 .faq-item__label {
   display: inline-flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   max-width: calc(100% - 32px);
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: var(--text-body);
   font-style: normal;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: 0.384px;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
   text-decoration: none;
   text-shadow: 0 0 0 transparent;
@@ -124,16 +126,14 @@
 .faq-item--open .faq-item__label {
   transform: translateX(24px);
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
 }
 
 .faq-item:not(.faq-item--open) .faq-item__button:hover .faq-item__label,
 .faq-item:not(.faq-item--open) .faq-item__button:focus-visible .faq-item__label {
   text-decoration: none;
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
   transform: translateX(24px);
 }
 
@@ -160,19 +160,19 @@
 
 .faq-item__answer p {
   margin: 12px 0 0;
-  padding-left: 24px;
+  padding-left: var(--space-6);
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: var(--text-small);
   font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
 }
 
 .faq-item__answer p + p {
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 
 .faq-item__answer a {
@@ -183,8 +183,7 @@
 .faq-item__answer a:hover,
 .faq-item__answer a:focus-visible {
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
   outline: none;
 }
 
@@ -195,28 +194,37 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .faq__content {
+    width: min(451px, 100%);
+  }
+}
+
+@media (max-width: 700px) {
   .faq__main {
     flex-direction: column;
-    padding: 48px 16px 0;
-    gap: 32px;
+    gap: var(--layout-gap);
+  }
+
+  .faq .brand {
+    position: relative;
   }
 
   .faq__content {
     flex: 1 1 auto;
     width: 100%;
     max-width: 451px;
-    gap: 32px;
+    gap: var(--stack-gap);
   }
 
   .faq__list {
-    gap: 28px;
+    gap: var(--list-gap);
   }
 }
 
 @media (max-width: 420px) {
   .faq-item__answer p {
-    padding-left: 16px;
+    padding-left: var(--space-4);
   }
 
   .faq-item--open .faq-item__label,

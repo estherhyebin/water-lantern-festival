@@ -12,6 +12,9 @@ const CURSOR_WAVE = {
   fadeStart: 0.12,
   opacity: 190,
   flatten: 0.19,
+  ringCount: 3,
+  ringSpacingFactor: 0.44,
+  ringOpacities: [1, 0.58, 0.28],
 }
 
 export default function CursorRipple() {
@@ -22,11 +25,9 @@ export default function CursorRipple() {
     if (!host) return undefined
 
     const ripples = []
-    let dragging = false
     let lastPos = null
     let p5Instance = null
     let pointerHandled = false
-    let lastDownAt = 0
 
     const sketch = (p) => {
       p5Instance = p
@@ -75,15 +76,15 @@ export default function CursorRipple() {
     const instance = new p5(sketch, host)
 
     function lanternBaseWidth() {
-      const img = document.querySelector('.lantern--back img')
+      const img = document.querySelector('.lantern--back .lantern__glow img')
       if (!img) return 160
       return img.getBoundingClientRect().width || 160
     }
 
-    function spawnAt(x, y, fromDrag) {
+    function spawnAt(x, y, fromMove) {
       if (isNearNavigation(x, y)) return
 
-      if (fromDrag && lastPos) {
+      if (fromMove && lastPos) {
         const dx = x - lastPos.x
         const dy = y - lastPos.y
         if (Math.hypot(dx, dy) < DRAG_SPACING) return
@@ -104,50 +105,28 @@ export default function CursorRipple() {
         flatten: CURSOR_WAVE.flatten,
         fadeStart: CURSOR_WAVE.fadeStart,
         opacity: CURSOR_WAVE.opacity,
+        ringCount: CURSOR_WAVE.ringCount,
+        ringSpacingFactor: CURSOR_WAVE.ringSpacingFactor,
+        ringOpacities: CURSOR_WAVE.ringOpacities,
         seed: Math.random() * 1000,
       })
 
       lastPos = { x, y }
     }
 
-    function onDown(event) {
-      if (event.button != null && event.button !== 0) return
-      if (event.target?.closest?.('a, button, nav, .navigation')) {
-        dragging = false
-        lastPos = null
-        return
-      }
-      const { x, y } = pointFromEvent(event)
-      if (isNearNavigation(x, y)) {
-        dragging = false
-        lastPos = null
-        return
-      }
-      const now = performance.now()
-      if (now - lastDownAt < 40) {
-        dragging = true
-        return
-      }
-      lastDownAt = now
-      dragging = true
-      lastPos = null
-      spawnAt(x, y, false)
-    }
-
-    function onPointerDown(event) {
-      pointerHandled = true
-      onDown(event)
-    }
-
-    function onMouseDown(event) {
-      if (pointerHandled) return
-      onDown(event)
+    function shouldSkipTarget(event) {
+      return Boolean(event.target?.closest?.('a, button, nav, .navigation'))
     }
 
     function onMove(event) {
-      if (!dragging) return
+      if (shouldSkipTarget(event)) return
       const { x, y } = pointFromEvent(event)
       spawnAt(x, y, true)
+    }
+
+    function onPointerMove(event) {
+      pointerHandled = true
+      onMove(event)
     }
 
     function onMouseMove(event) {
@@ -155,30 +134,12 @@ export default function CursorRipple() {
       onMove(event)
     }
 
-    function onUp() {
-      dragging = false
-      lastPos = null
-      pointerHandled = false
-    }
-
-    window.addEventListener('pointerdown', onPointerDown, LISTENER_OPTS)
-    window.addEventListener('pointermove', onMove, LISTENER_OPTS)
-    window.addEventListener('pointerup', onUp, LISTENER_OPTS)
-    window.addEventListener('pointercancel', onUp, LISTENER_OPTS)
-    window.addEventListener('mousedown', onMouseDown, LISTENER_OPTS)
+    window.addEventListener('pointermove', onPointerMove, LISTENER_OPTS)
     window.addEventListener('mousemove', onMouseMove, LISTENER_OPTS)
-    window.addEventListener('mouseup', onUp, LISTENER_OPTS)
-    window.addEventListener('click', onMouseDown, LISTENER_OPTS)
 
     return () => {
-      window.removeEventListener('pointerdown', onPointerDown, LISTENER_OPTS)
-      window.removeEventListener('pointermove', onMove, LISTENER_OPTS)
-      window.removeEventListener('pointerup', onUp, LISTENER_OPTS)
-      window.removeEventListener('pointercancel', onUp, LISTENER_OPTS)
-      window.removeEventListener('mousedown', onMouseDown, LISTENER_OPTS)
+      window.removeEventListener('pointermove', onPointerMove, LISTENER_OPTS)
       window.removeEventListener('mousemove', onMouseMove, LISTENER_OPTS)
-      window.removeEventListener('mouseup', onUp, LISTENER_OPTS)
-      window.removeEventListener('click', onMouseDown, LISTENER_OPTS)
       instance.remove()
       host.replaceChildren()
     }

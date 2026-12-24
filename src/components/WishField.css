@@ -16,16 +16,17 @@
   margin: 0;
   width: 144px;
   max-width: 144px;
-  color: #b4c6d8;
+  color: var(--color-wish);
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: var(--text-body);
   font-style: normal;
-  font-weight: 300;
-  line-height: 20px;
-  letter-spacing: 0.384px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
   text-shadow: 0 0 0 transparent;
-  overflow: hidden;
+  min-height: var(--leading-tight);
+  overflow: visible;
   overflow-wrap: break-word;
   word-break: break-word;
   pointer-events: auto;
@@ -43,8 +44,7 @@
   color: var(--color-cream);
   opacity: 1;
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
   outline: none;
 }
 
@@ -54,7 +54,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .wish-field {
     inset: 0;
   }

@@ -37,10 +37,16 @@ export default function ConfirmationPage({ event, date, quantities }) {
       </div>
       <div className="ticket-confirm__actions">
         <a className="ticket-confirm__link" href={detailHash(event.id)}>
-          Back to event detail
+          <span className="ticket-checkout__back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span className="ticket-checkout__back-text">Back to event detail</span>
         </a>
         <a className="ticket-confirm__link" href={listHash()}>
-          Back to Find an event
+          <span className="ticket-checkout__back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span className="ticket-checkout__back-text">Back to Find an event</span>
         </a>
       </div>
     </div>

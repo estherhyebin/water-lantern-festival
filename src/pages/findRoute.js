@@ -38,21 +38,32 @@ export function confirmHash(eventId, date) {
   return `${ticketsHash(eventId, date)}/confirm`
 }
 
-export function formatEventWhen(iso, startTime) {
+function formatEventStamp(iso, style) {
   const [year, month, day] = String(iso || '').split('-').map(Number)
   if (!year || !month || !day) return ''
   const date = new Date(Date.UTC(year, month - 1, day))
   const weekday = date.toLocaleDateString('en-US', {
-    weekday: 'long',
+    weekday: style,
     timeZone: 'UTC',
   })
   const monthDay = date.toLocaleDateString('en-US', {
-    month: 'long',
+    month: style,
     day: 'numeric',
     timeZone: 'UTC',
   })
-  const stamp = `${weekday}, ${monthDay}, ${year}`
+  return `${weekday}, ${monthDay}, ${year}`
+}
+
+export function formatEventWhen(iso, startTime) {
+  const stamp = formatEventStamp(iso, 'long')
+  if (!stamp) return ''
   return startTime ? `${stamp} - ${startTime}` : stamp
+}
+
+export function formatEventWhenShort(iso, startTime) {
+  const stamp = formatEventStamp(iso, 'short')
+  if (!stamp) return ''
+  return startTime ? `${stamp} | ${startTime}` : stamp
 }
 
 export function locationLabel(event) {

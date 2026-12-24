@@ -4,9 +4,9 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 40px;
+  gap: var(--space-9);
   width: min(640px, 100%);
-  padding-bottom: 96px;
+  padding-bottom: var(--section-pad-bottom);
 }
 
 .ticket-checkout__back,
@@ -21,11 +21,11 @@
   background: transparent;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: var(--text-body);
   font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
   text-decoration: none;
   cursor: pointer;
@@ -34,6 +34,24 @@
   transition:
     transform 300ms ease-out,
     text-shadow 300ms ease-out;
+}
+
+.ticket-checkout__back-text {
+  position: relative;
+}
+
+.ticket-checkout__back-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-cream);
+  transform: scaleX(0) scaleY(0.8);
+  transform-origin: left bottom;
+  transition: transform 250ms ease-out;
+  pointer-events: none;
 }
 
 .ticket-checkout__back:hover,
@@ -46,44 +64,83 @@
 .ticket-confirm__link:focus-visible {
   transform: translateX(12px);
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.55),
-    0 0 16px rgba(255, 246, 213, 0.28);
+    var(--glow-cream);
   outline: none;
 }
 
-.ticket-checkout__back {
-  gap: 12px;
-  padding: 8px 16px 8px 0;
-  line-height: 1.35;
-  letter-spacing: 0;
+.ticket-checkout__back:hover .ticket-checkout__back-text::after,
+.ticket-confirm__link:hover .ticket-checkout__back-text::after,
+.ticket-checkout__back:focus-visible .ticket-checkout__back-text::after,
+.ticket-confirm__link:focus-visible .ticket-checkout__back-text::after {
+  transform: scaleX(1) scaleY(0.8);
+}
+
+.ticket-checkout__back,
+.ticket-confirm__link {
+  gap: var(--space-3);
+  margin-left: calc(-1 * var(--event-detail-back-hang, 0px));
+  padding: 0 var(--space-4) 0 0;
+  font-size: var(--text-small);
+  line-height: var(--text-heading);
+  letter-spacing: var(--tracking-none);
   align-self: flex-start;
 }
 
 .ticket-checkout__back-arrow {
-  width: 6.8003px;
-  height: 22px;
   flex-shrink: 0;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.ticket-checkout__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .ticket-checkout__when,
-.ticket-offer__name,
-.ticket-offer__price,
 .ticket-pay__heading {
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: var(--text-display);
   font-style: normal;
-  font-weight: 400;
-  line-height: 28px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
   font-synthesis: none;
+}
+
+.ticket-offer__name,
+.ticket-offer__price {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-serif);
+  font-size: var(--text-small);
+  font-style: normal;
+  line-height: var(--leading-tight);
+  font-synthesis: none;
+}
+
+.ticket-offer__name {
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-body);
+}
+
+.ticket-offer__price {
+  font-weight: var(--weight-regular);
 }
 
 .ticket-offer {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-6);
   width: 100%;
 }
 
@@ -91,7 +148,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
   max-width: 360px;
 }
@@ -105,18 +162,25 @@
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.384px;
+  font-size: var(--text-body);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
   font-synthesis: none;
+}
+
+.ticket-offer__description {
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+  letter-spacing: normal;
+  color: var(--color-cream);
 }
 
 .ticket-offer__buy {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: var(--space-5);
   flex-shrink: 0;
 }
 
@@ -124,12 +188,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .ticket-checkout__total {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   font-style: normal;
 }
 
@@ -143,14 +207,14 @@
 }
 
 .ticket-checkout__hint {
-  font-style: italic;
+  font-style: normal;
   opacity: 0.8;
 }
 
 .ticket-pay__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   width: min(360px, 100%);
 }
 
@@ -158,27 +222,27 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .ticket-pay__label {
-  font-style: italic;
+  font-style: normal;
 }
 
 .ticket-pay__input {
   width: 100%;
   margin: 0;
-  padding: 6px 0;
+  padding: var(--space-2) 0;
   border: 0;
   border-bottom: 1px solid rgba(255, 246, 213, 0.45);
   border-radius: 0;
   background: transparent;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 24px;
+  font-size: var(--text-body);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
   font-synthesis: none;
   outline: none;
 }
@@ -186,28 +250,43 @@
 .ticket-pay__input:focus-visible {
   border-bottom-color: var(--color-cream);
   text-shadow:
-    0 0 8px rgba(255, 246, 213, 0.35),
-    0 0 16px rgba(255, 246, 213, 0.18);
+    var(--glow-cream-soft);
 }
 
 .ticket-pay__row {
   display: flex;
-  gap: 24px;
+  gap: var(--space-6);
   width: 100%;
 }
 
 .ticket-pay__summary {
-  font-style: italic;
+  font-style: normal;
 }
 
 .ticket-confirm__actions {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
-@media (max-width: 900px) {
+@media (prefers-reduced-motion: reduce) {
+  .ticket-checkout__back,
+  .ticket-confirm__link,
+  .ticket-checkout__back-text::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ticket-checkout,
+  .ticket-pay,
+  .ticket-confirm {
+    width: min(640px, 100%);
+  }
+}
+
+@media (max-width: 700px) {
   .ticket-checkout,
   .ticket-pay,
   .ticket-confirm {
@@ -217,11 +296,11 @@
 
   .ticket-offer {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .ticket-pay__row {
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
   }
 }

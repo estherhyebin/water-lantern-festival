@@ -1,4 +1,3 @@
-import backArrow from '../assets/figma/back-arrow.svg'
 import { ticketsHash } from './findRoute.js'
 import './EventDetail.css'
 
@@ -37,6 +36,12 @@ function eventDates(event) {
   return dates
 }
 
+function formatScheduleTime(time) {
+  return time
+    .replace(/\s*[-–—]\s*/g, ' – ')
+    .replace(/\b(\d{1,2}:\d{2})(?!\s*(?:AM|PM)\b)/gi, '$1 PM')
+}
+
 function uniqueSchedule(event) {
   const seen = new Set()
   const items = []
@@ -48,7 +53,7 @@ function uniqueSchedule(event) {
     if (seen.has(key)) continue
     seen.add(key)
     items.push({
-      time: time.replace(/\s*[-–—]\s*/g, ' – '),
+      time: formatScheduleTime(time),
       activity,
     })
   }
@@ -89,8 +94,8 @@ function mapsQuery(event) {
   return [venue, address].filter(Boolean).join(', ')
 }
 
-function locationLabel(event) {
-  return [clean(event.city), clean(event.state)].filter(Boolean).join(', ')
+function bracketHeading(label) {
+  return `[\u00A0\u00A0${label}\u00A0\u00A0]`
 }
 
 export default function EventDetail({ event, onBack }) {
@@ -104,26 +109,38 @@ export default function EventDetail({ event, onBack }) {
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
     : null
   const hasLocation = Boolean(venue || address)
-  const place = locationLabel(event)
+  const city = clean(event.city)
+  const state = clean(event.state)
+  const place = [city, state].filter(Boolean).join(', ')
 
   return (
     <div className="event-detail">
-      <button type="button" className="event-detail__back" onClick={onBack}>
-        <img
-          src={backArrow}
-          alt=""
-          width={6.8003}
-          height={22}
-          className="event-detail__back-arrow"
-        />
-        Back to locations list
+      <button
+        type="button"
+        className="event-detail__back"
+        onClick={onBack}
+        aria-label={place ? `Back to locations list, ${place}` : 'Back to locations list'}
+      >
+        <span className="event-detail__back-arrow" aria-hidden="true">
+          ←
+        </span>
+        <span className="event-detail__back-text">
+          {city || state ? (
+            <>
+              {city ? <span>{city}{state ? ',' : ''}</span> : null}
+              {state ? <span>{state}</span> : null}
+            </>
+          ) : (
+            'Back'
+          )}
+        </span>
       </button>
 
-      {place ? <h1 className="event-detail__place">{place}</h1> : null}
+      <h1 className="event-detail__title">{place || 'Event details'}</h1>
 
       <section className="event-detail__section event-detail__section--tickets" aria-labelledby="event-tickets-heading">
         <h2 id="event-tickets-heading" className="event-detail__heading">
-          Tickets :
+          {bracketHeading('Tickets')}
         </h2>
         <p className="event-detail__lede">Select a date to buy ticket(s)</p>
         {dates.length ? (
@@ -145,8 +162,10 @@ export default function EventDetail({ event, onBack }) {
                   aria-label={`Buy tickets for ${label}`}
                 >
                   <span className="event-detail__date-day">{parts.weekday}</span>
-                  <span>{parts.monthDay}</span>
-                  {item.startTime ? <span>{item.startTime}</span> : null}
+                  <span className="event-detail__date-meta">{parts.monthDay}</span>
+                  {item.startTime ? (
+                    <span className="event-detail__date-meta">{item.startTime}</span>
+                  ) : null}
                 </button>
               )
             })}
@@ -159,7 +178,7 @@ export default function EventDetail({ event, onBack }) {
       {hasLocation ? (
         <section className="event-detail__section" aria-labelledby="event-location-heading">
           <h2 id="event-location-heading" className="event-detail__heading">
-            Location :
+            {bracketHeading('Location')}
           </h2>
           <p className="event-detail__address">
             {venue ? (
@@ -182,7 +201,8 @@ export default function EventDetail({ event, onBack }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open in maps →
+              <span className="event-detail__maps-text">Open in maps</span>
+              {' →'}
             </a>
           ) : null}
         </section>
@@ -190,13 +210,15 @@ export default function EventDetail({ event, onBack }) {
 
       <section className="event-detail__section" aria-labelledby="event-schedule-heading">
         <h2 id="event-schedule-heading" className="event-detail__heading">
-          Event schedule :
+          {bracketHeading('Event schedule')}
         </h2>
         {schedule.length ? (
           <ul className="event-detail__schedule">
             {schedule.map((item) => (
               <li key={`${item.time}|${item.activity}`}>
-                {item.time} | {item.activity}
+                <span>{item.time}</span>
+                <span aria-hidden="true">|</span>
+                <span>{item.activity}</span>
               </li>
             ))}
           </ul>
