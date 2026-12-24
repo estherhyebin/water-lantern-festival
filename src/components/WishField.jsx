@@ -6,6 +6,7 @@ import {
 import {
   ACTIVE_WISH_COUNT,
   WISH_GAP,
+  fittingLaneCount,
   makeSlot,
   mergeWish,
   normalizeWishText,
@@ -20,6 +21,24 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+function measureMaxWishHeight(field, wishes) {
+  if (!field || !wishes.length) return 0
+  const probe = document.createElement('p')
+  probe.className = 'wish'
+  probe.setAttribute('aria-hidden', 'true')
+  probe.style.visibility = 'hidden'
+  probe.style.pointerEvents = 'none'
+  probe.style.transform = 'none'
+  document.body.appendChild(probe)
+  let maxHeight = 0
+  for (const wish of wishes) {
+    probe.textContent = wish.text
+    maxHeight = Math.max(maxHeight, probe.scrollHeight)
+  }
+  probe.remove()
+  return maxHeight
+}
+
 export default function WishField({ incomingWish = null, onStatus }) {
   const [slots, setSlots] = useState([])
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -30,6 +49,10 @@ export default function WishField({ incomingWish = null, onStatus }) {
   const ignoreRealtimeRef = useRef(new Set())
   const shownIdsRef = useRef(new Set())
   const shownTextsRef = useRef(new Set())
+  const laidOutHeightRef = useRef(0)
+  const reservedHeightRef = useRef(0)
+  const laneCountRef = useRef(ACTIVE_WISH_COUNT)
+  const [laneCount, setLaneCount] = useState(ACTIVE_WISH_COUNT)
   const [laneLayout, setLaneLayout] = useState({
     tops: topsForLanes(480),
   })
@@ -40,21 +63,56 @@ export default function WishField({ incomingWish = null, onStatus }) {
     shownTextsRef.current.add(normalizeWishText(wish.text))
   }
 
-  const updateLaneLayout = useCallback(() => {
+  const updateLaneLayout = useCallback(({ force = false } = {}) => {
     const field = fieldRef.current
     if (!field) return
     const height = field.clientHeight
     if (height <= 0) return
-    const laneHeights = Array.from({ length: ACTIVE_WISH_COUNT }, () => 0)
-    for (const node of field.querySelectorAll('.wish')) {
-      const lane = Number(node.dataset.lane)
-      if (!Number.isInteger(lane) || lane < 0 || lane >= laneHeights.length) {
-        continue
-      }
-      laneHeights[lane] = Math.max(laneHeights[lane], node.scrollHeight)
+    const reservedHeight = measureMaxWishHeight(field, poolRef.current)
+    if (reservedHeight <= 0) return
+    const nextCount = fittingLaneCount(height, reservedHeight)
+    const layoutUnchanged =
+      !force &&
+      laidOutHeightRef.current === height &&
+      reservedHeightRef.current === reservedHeight &&
+      laneCountRef.current === nextCount
+    if (!layoutUnchanged) {
+      const laneHeights = Array.from({ length: nextCount }, () => reservedHeight)
+      laidOutHeightRef.current = height
+      reservedHeightRef.current = reservedHeight
+      laneCountRef.current = nextCount
+      setLaneCount(nextCount)
+      setLaneLayout({
+        tops: topsForLanes(height, nextCount, WISH_GAP, laneHeights),
+      })
     }
-    setLaneLayout({
-      tops: topsForLanes(height, ACTIVE_WISH_COUNT, WISH_GAP, laneHeights),
+    setSlots((current) => {
+      const kept = current.filter((slot) => slot.lane < nextCount)
+      if (kept.length === current.length && kept.length === nextCount) {
+        return current
+      }
+      if (!kept.length && poolRef.current.length) {
+        const seeded = seedSlots(poolRef.current, nextCount)
+        for (const slot of seeded) markShown(slot.wish)
+        return seeded
+      }
+      const usedLanes = new Set(kept.map((slot) => slot.lane))
+      const next = [...kept]
+      for (let lane = 0; lane < nextCount; lane += 1) {
+        if (usedLanes.has(lane)) continue
+        const showingTexts = new Set(
+          next.map((slot) => normalizeWishText(slot.wish.text)),
+        )
+        const nextWish =
+          pickNextWish(poolRef.current, shownIdsRef.current, shownTextsRef.current) ||
+          poolRef.current.find(
+            (wish) => !showingTexts.has(normalizeWishText(wish.text)),
+          )
+        if (!nextWish) break
+        markShown(nextWish)
+        next.push(makeSlot(nextWish, lane))
+      }
+      return next
     })
   }, [])
 
@@ -78,7 +136,12 @@ export default function WishField({ incomingWish = null, onStatus }) {
     observer.observe(label)
     observer.observe(field)
     window.addEventListener('resize', keepWishesAboveLabel)
+    let cancelled = false
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) updateLaneLayout({ force: true })
+    })
     return () => {
+      cancelled = true
       observer.disconnect()
       window.removeEventListener('resize', keepWishesAboveLabel)
     }
@@ -124,13 +187,13 @@ export default function WishField({ incomingWish = null, onStatus }) {
         }
       }
 
-      if (!nextWish) {
+      if (!nextWish || lane >= laneCountRef.current) {
         return current.filter((slot) => slot.lane !== lane)
       }
 
       markShown(nextWish)
       const extraDuration = Math.round(Math.random() * 16000)
-      const nextSlot = makeSlot(nextWish, lane, { extraDuration, delay: Math.round(Math.random() * 900) })
+      const nextSlot = makeSlot(nextWish, lane, { extraDuration })
       return current
         .filter((slot) => slot.lane !== lane)
         .concat(nextSlot)
@@ -153,18 +216,27 @@ export default function WishField({ incomingWish = null, onStatus }) {
     fetchApprovedWishes().then((result) => {
       if (cancelled) return
       poolRef.current = result.wishes
-      const nextSlots = seedSlots(result.wishes)
+      const field = fieldRef.current
+      const reservedHeight = measureMaxWishHeight(field, result.wishes)
+      const nextCount = fittingLaneCount(
+        field?.clientHeight || 0,
+        reservedHeight,
+      )
+      laneCountRef.current = nextCount
+      const nextSlots = seedSlots(result.wishes, nextCount)
       shownIdsRef.current = new Set(nextSlots.map((slot) => slot.wish.id))
       shownTextsRef.current = new Set(
         nextSlots.map((slot) => normalizeWishText(slot.wish.text)),
       )
       setSlots(nextSlots)
+      updateLaneLayout({ force: true })
       onStatus?.(result)
     })
 
     const unsubscribe = subscribeToApprovedWishes((wish) => {
       if (ignoreRealtimeRef.current.has(wish.id)) return
       poolRef.current = mergeWish(poolRef.current, wish)
+      updateLaneLayout()
       const showing = new Set(slotsRef.current.map((slot) => slot.wish.id))
       if (
         showing.has(wish.id) ||
@@ -180,13 +252,14 @@ export default function WishField({ incomingWish = null, onStatus }) {
       cancelled = true
       unsubscribe()
     }
-  }, [onStatus])
+  }, [onStatus, updateLaneLayout])
 
   useEffect(() => {
     if (!incomingWish) return
     ignoreRealtimeRef.current.add(incomingWish.id)
     poolRef.current = mergeWish(poolRef.current, incomingWish)
     pendingRef.current = pendingRef.current.filter((item) => item.id !== incomingWish.id)
+    updateLaneLayout()
 
     setSlots((current) => {
       const showing = current.some((slot) => slot.wish.id === incomingWish.id)
@@ -194,17 +267,17 @@ export default function WishField({ incomingWish = null, onStatus }) {
       if (shownIdsRef.current.has(incomingWish.id)) return current
       if (pendingRef.current.some((item) => item.id === incomingWish.id)) return current
 
-      if (current.length < ACTIVE_WISH_COUNT) {
+      if (current.length < laneCountRef.current) {
         markShown(incomingWish)
         const usedLanes = new Set(current.map((slot) => slot.lane))
-        const lane = [...Array(ACTIVE_WISH_COUNT).keys()].find((index) => !usedLanes.has(index)) ?? 0
+        const lane = [...Array(laneCountRef.current).keys()].find((index) => !usedLanes.has(index)) ?? 0
         return current.concat(makeSlot(incomingWish, lane))
       }
 
       pendingRef.current.push(incomingWish)
       return current
     })
-  }, [incomingWish])
+  }, [incomingWish, updateLaneLayout])
 
   return (
     <div
@@ -212,15 +285,17 @@ export default function WishField({ incomingWish = null, onStatus }) {
       className="wish-field"
       aria-hidden={prefersReducedMotion() ? undefined : true}
     >
-      {slots.map((slot) => (
-        <Wish
-          key={slot.key}
-          slot={slot}
-          top={laneLayout.tops[slot.lane] ?? 0}
-          reducedMotion={reducedMotion}
-          onFinished={recycleLane}
-        />
-      ))}
+      {slots
+        .filter((slot) => slot.lane < laneCount)
+        .map((slot) => (
+          <Wish
+            key={slot.key}
+            slot={slot}
+            top={laneLayout.tops[slot.lane] ?? 0}
+            reducedMotion={reducedMotion}
+            onFinished={recycleLane}
+          />
+        ))}
     </div>
   )
 }

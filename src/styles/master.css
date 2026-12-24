@@ -70,8 +70,8 @@
   --stack-gap: 59px;
   --list-gap: 39px;
   --section-pad-bottom: var(--space-12);
-  --logo-width: 110px;
-  --logo-height: 81px;
+  --logo-width: 100px;
+  --logo-height: 74px;
   --lantern-stage: 240px;
   --ornament-size: 32px;
   --ornament-inset: var(--space-4);
@@ -89,9 +89,9 @@
 
   /* Background photo — sits under grain and page content.
      Blend: lighten / screen / plus-lighter / hard-light / plus-darker. */
-  --bg-photo-opacity: 0.20;
+  --bg-photo-opacity: 0.16;
   --bg-photo-blur: 8px;
-  --bg-photo-blend: overlay;
+  --bg-photo-blend: soft-light;
 
   /* Shared UI */
   --border-hairline: 0.8px;

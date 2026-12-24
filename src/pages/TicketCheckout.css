@@ -78,6 +78,7 @@
 .ticket-checkout__back,
 .ticket-confirm__link {
   gap: var(--space-3);
+  margin-left: calc(-1 * var(--event-detail-back-hang, 0px));
   padding: 0 var(--space-4) 0 0;
   font-size: var(--text-small);
   line-height: var(--text-heading);
@@ -91,9 +92,19 @@
   line-height: 1;
 }
 
+.ticket-checkout__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .ticket-checkout__when,
-.ticket-offer__name,
-.ticket-offer__price,
 .ticket-pay__heading {
   margin: 0;
   color: var(--color-cream);
@@ -103,6 +114,26 @@
   font-weight: var(--weight-regular);
   line-height: var(--leading-display);
   font-synthesis: none;
+}
+
+.ticket-offer__name,
+.ticket-offer__price {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-serif);
+  font-size: var(--text-small);
+  font-style: normal;
+  line-height: var(--leading-tight);
+  font-synthesis: none;
+}
+
+.ticket-offer__name {
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-body);
+}
+
+.ticket-offer__price {
+  font-weight: var(--weight-regular);
 }
 
 .ticket-offer {
@@ -137,6 +168,13 @@
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
   font-synthesis: none;
+}
+
+.ticket-offer__description {
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+  letter-spacing: normal;
+  color: var(--color-cream);
 }
 
 .ticket-offer__buy {

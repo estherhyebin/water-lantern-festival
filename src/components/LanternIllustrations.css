@@ -317,19 +317,9 @@ html.is-safari .lantern--front:hover .lantern__glow {
   z-index: 2;
 }
 
-/* Ticket checkout: two lanterns on the left */
+/* Ticket checkout: two left lanterns, same place and size as event detail */
 .lanterns--checkout {
   z-index: 1;
-}
-
-.lanterns--checkout .lantern--back {
-  left: 8vw;
-  right: auto;
-}
-
-.lanterns--checkout .lantern--front {
-  left: 14vw;
-  right: auto;
 }
 
 /* Write a wish: keep all lanterns on the left */

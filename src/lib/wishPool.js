@@ -33,7 +33,13 @@ export function pickNextWish(pool, usedIds, usedTexts = new Set()) {
   return source[Math.floor(Math.random() * source.length)]
 }
 
-export function makeSlot(wish, lane, { progress = 0, extraDuration = 0, delay = 0 } = {}) {
+export function enteringProgress() {
+  const width = typeof window === 'undefined' ? 1088 : window.innerWidth
+  const travel = width + 288
+  return Math.min(0.2, Math.max(0, 104 / travel))
+}
+
+export function makeSlot(wish, lane, { progress = enteringProgress(), extraDuration = 0, delay = 0 } = {}) {
   const duration = durationForLane(lane, extraDuration)
   return {
     key: `${wish.id}-${lane}-${Math.round(progress * 1000)}-${duration}-${Math.round(delay)}`,
@@ -45,8 +51,24 @@ export function makeSlot(wish, lane, { progress = 0, extraDuration = 0, delay = 
   }
 }
 
-export function seedSlots(pool) {
-  const count = Math.min(ACTIVE_WISH_COUNT, Math.max(pool.length, 0))
+export function fittingLaneCount(
+  fieldHeight,
+  reservedHeight,
+  maxCount = ACTIVE_WISH_COUNT,
+  gap = WISH_GAP,
+) {
+  const max = Math.max(1, maxCount)
+  const reserved = Math.max(0, reservedHeight)
+  if (fieldHeight <= 0 || reserved <= 0) return max
+  const minGap = 4
+  for (let count = max; count >= 1; count -= 1) {
+    if (count * reserved + minGap * (count + 1) <= fieldHeight) return count
+  }
+  return 1
+}
+
+export function seedSlots(pool, laneCount = ACTIVE_WISH_COUNT) {
+  const count = Math.min(laneCount, ACTIVE_WISH_COUNT, Math.max(pool.length, 0))
   const slots = []
   const usedIds = new Set()
   const usedTexts = new Set()
@@ -69,9 +91,9 @@ export function seedSlots(pool) {
   const placed = shuffle(slots)
   const progresses = shuffle(
     placed.map((_, index) => {
-      const span = placed.length === 1 ? 0 : index / (placed.length - 1)
-      const jitter = (Math.random() - 0.5) * 0.1
-      return Math.min(0.58, Math.max(0.12, 0.14 + span * 0.4 + jitter))
+      const span = placed.length === 1 ? 0.5 : index / (placed.length - 1)
+      const jitter = (Math.random() - 0.5) * 0.04
+      return Math.min(0.54, Math.max(0.1, 0.1 + span * 0.42 + jitter))
     }),
   )
 

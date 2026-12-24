@@ -29,8 +29,8 @@ export default function QuantitySelect({
       <img
         src={backArrow}
         alt=""
-        width={6.8003}
-        height={22}
+        width={5.95}
+        height={19.25}
         className="qty-select__arrow"
       />
     </label>

@@ -41,7 +41,7 @@
   font-family: var(--font-serif);
   font-size: var(--text-heading);
   font-style: normal;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-regular);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-heading);
   font-synthesis: none;
@@ -163,10 +163,10 @@
   padding-left: var(--space-6);
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
   font-style: normal;
   font-weight: var(--weight-regular);
-  line-height: var(--leading-body);
+  line-height: var(--leading-tight);
   letter-spacing: var(--tracking-body);
   font-synthesis: none;
 }

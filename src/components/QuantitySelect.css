@@ -15,10 +15,10 @@
   background: transparent;
   color: var(--color-cream);
   font-family: var(--font-serif);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
   font-style: normal;
   font-weight: var(--weight-regular);
-  line-height: var(--leading-ratio);
+  line-height: var(--leading-tight);
   font-synthesis: none;
   cursor: pointer;
 }
@@ -38,8 +38,8 @@
 .qty-select__arrow {
   position: absolute;
   right: 8px;
-  width: 6.8003px;
-  height: 22px;
+  width: 5.95px;
+  height: 19.25px;
   pointer-events: none;
   transform: rotate(-90deg);
 }

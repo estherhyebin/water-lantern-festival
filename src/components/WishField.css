@@ -25,6 +25,7 @@
   letter-spacing: var(--tracking-body);
   font-synthesis: none;
   text-shadow: 0 0 0 transparent;
+  min-height: var(--leading-tight);
   overflow: visible;
   overflow-wrap: break-word;
   word-break: break-word;

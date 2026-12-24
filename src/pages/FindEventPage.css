@@ -84,7 +84,10 @@
 }
 
 .find-event__browser--checkout {
+  --event-detail-back-hang: calc(0.553em + var(--space-3));
   width: min(680px, 100%);
+  margin-left: calc(-1 * var(--event-detail-back-hang));
+  padding-left: var(--event-detail-back-hang);
 }
 
 .event-search {
