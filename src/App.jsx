@@ -6,6 +6,8 @@ import LanternIllustrations from './components/LanternIllustrations.jsx'
 import CornerOrnaments from './components/CornerOrnaments.jsx'
 import AsciiRipple from './components/AsciiRipple.jsx'
 import CursorRipple from './components/CursorRipple.jsx'
+import BackgroundPhoto from './components/BackgroundPhoto.jsx'
+import GrainOverlay from './components/GrainOverlay.jsx'
 import AboutUsPage from './pages/AboutUsPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import FaqPage from './pages/FaqPage.jsx'
@@ -85,6 +87,8 @@ function App() {
 
   return (
     <main className={pageClass}>
+      <BackgroundPhoto />
+      <GrainOverlay />
       <CornerOrnaments />
       {isFindEvent ? (
         <FindEventPage brand={<Brand activeHref="#find-an-event" />} />

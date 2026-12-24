@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import backArrow from '../assets/figma/back-arrow.svg'
 import {
   cartTotalCents,
   formatMoney,
@@ -47,14 +46,10 @@ export default function PaymentPage({ event, date, quantities, onBack }) {
   return (
     <div className="ticket-pay">
       <button type="button" className="ticket-checkout__back" onClick={onBack}>
-        <img
-          src={backArrow}
-          alt=""
-          width={6.8003}
-          height={22}
-          className="ticket-checkout__back-arrow"
-        />
-        {place || 'Back'}
+        <span className="ticket-checkout__back-arrow" aria-hidden="true">
+          ←
+        </span>
+        <span className="ticket-checkout__back-text">{place || 'Back'}</span>
       </button>
 
       {when ? <h1 className="ticket-checkout__when">{when}</h1> : null}

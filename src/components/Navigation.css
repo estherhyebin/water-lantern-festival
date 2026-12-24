@@ -1,5 +1,6 @@
 .navigation {
   padding-left: var(--menu-indent);
+  margin-top: calc(var(--logo-height) * (var(--logo-scale) - 1));
 }
 
 .navigation__toggle {
@@ -17,7 +18,7 @@
 }
 
 .navigation__item {
-  min-width: 112px;
+  min-width: var(--menu-indent);
 }
 
 @media (max-width: 1024px) {
@@ -31,7 +32,7 @@
   position: relative;
   align-items: center;
   font-family: var(--font-serif);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
   font-style: normal;
   font-weight: var(--weight-regular);
   line-height: var(--leading-tight);
@@ -100,11 +101,12 @@
   .navigation {
     width: 100%;
     padding-left: 0;
+    margin-top: calc(var(--logo-height) * (var(--logo-scale) - 1));
   }
 
   .navigation__toggle {
     position: absolute;
-    top: calc((var(--logo-height) - var(--leading-tight)) / 2);
+    top: calc((var(--logo-height) * var(--logo-scale) - var(--leading-tight)) / 2);
     right: 0;
     display: inline-flex;
   }

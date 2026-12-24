@@ -15,8 +15,8 @@
 }
 
 .festival-logo img {
-  width: 100%;
-  height: 100%;
+  width: 90%;
+  height: 90%;
   display: block;
   object-fit: contain;
 }
@@ -58,8 +58,8 @@ html.is-safari .festival-logo:hover .festival-logo__glow {
 
 html.is-safari .festival-logo__glow img,
 html.is-safari .festival-logo > img {
-  width: var(--logo-width);
-  height: var(--logo-height);
+  width: calc(var(--logo-width) * var(--logo-scale));
+  height: calc(var(--logo-height) * var(--logo-scale));
 }
 
 html.is-safari .festival-logo > img {

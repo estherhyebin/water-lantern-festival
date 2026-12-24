@@ -14,8 +14,18 @@ const findLanterns = [
   { className: 'lantern lantern--right-front' },
 ]
 
+const checkoutLanterns = [
+  { className: 'lantern lantern--back' },
+  { className: 'lantern lantern--front' },
+]
+
 function LanternIllustrations({ variant = 'home' }) {
-  const lanterns = variant === 'home' ? homeLanterns : findLanterns
+  const lanterns =
+    variant === 'home'
+      ? homeLanterns
+      : variant === 'checkout'
+        ? checkoutLanterns
+        : findLanterns
   const className =
     variant === 'checkout'
       ? 'lanterns lanterns--find lanterns--checkout'

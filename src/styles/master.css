@@ -20,7 +20,7 @@
   --text-small: 14px;
   --text-body: 16px;
   --text-heading: 20px;
-  --text-display: 24px;
+  --text-display: 20px;
 
   /* Line heights that pair with the type sizes above */
   --leading-tight: 20px;
@@ -30,7 +30,7 @@
 
   /* Letter spacing */
   --tracking-none: 0;
-  --tracking-body: 0.24px;
+  --tracking-body: 0;
   --tracking-heading: 0.48px;
 
   /* Font weights — Libre Caslon Condensed only includes these four,
@@ -61,8 +61,9 @@
   --content-pad-left: 12vw;
   --content-pad-right: 12vw;
   --content-pad-bottom: var(--space-12);
-  --content-gap: 168px;
-  --menu-indent: 112px;
+  --content-gap: var(--space-12);
+  --logo-scale: 0.9;
+  --menu-indent: calc(var(--logo-width) * var(--logo-scale) + 2px);
   --menu-gap: var(--space-1);
   /* Scales with viewport and stays smaller than the 12vw side margin */
   --layout-gap: clamp(48px, 8vw, 128px);
@@ -74,6 +75,23 @@
   --lantern-stage: 240px;
   --ornament-size: 32px;
   --ornament-inset: var(--space-4);
+
+  /* Grain — generated noise overlay on every page.
+     --grain-size is the speck size (smaller = finer grain).
+     --grain-density is how often speckles appear (0–1).
+     --grain-opacity is how strong the texture reads.
+     --grain-blend: overlay / soft-light / multiply / lighten / screen. */
+  --grain-size: .32px;
+  --grain-density: 0.48;
+  --grain-opacity: 0.32;
+  --grain-color: #c8c2b4;
+  --grain-blend: overlay;
+
+  /* Background photo — sits under grain and page content.
+     Blend: lighten / screen / plus-lighter / hard-light / plus-darker. */
+  --bg-photo-opacity: 0.20;
+  --bg-photo-blur: 8px;
+  --bg-photo-blend: overlay;
 
   /* Shared UI */
   --border-hairline: 0.8px;
@@ -92,7 +110,7 @@
     --content-pad-right: clamp(24px, 5vw, 48px);
     --content-pad-bottom: var(--space-11);
     --content-gap: clamp(64px, 10vh, 120px);
-    --menu-indent: 72px;
+    --menu-indent: calc(72px * var(--logo-scale));
     --layout-gap: clamp(32px, 4vw, 40px);
     --stack-gap: var(--space-9);
     --list-gap: var(--space-8);

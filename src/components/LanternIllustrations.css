@@ -4,6 +4,7 @@
   HOME PAGE  → uses .lanterns + .lantern--back / --mid / --front (3 lanterns)
   FIND EVENT → .lantern--back / --front (left edge) +
                .lantern--right-back / --right-front (right edge, overlapping)
+  CHECKOUT   → .lantern--back / --front only (left edge)
   Shared glow, hover, float, and Safari bloom styles apply to both.
 */
 
@@ -19,6 +20,14 @@
   height: var(--lantern-stage);
   pointer-events: none;
   z-index: 3;
+}
+
+/* Home lanterns: match the left content margin.
+   The back lantern extends 4% past the stage, so include that overflow. */
+.lanterns:not(.lanterns--find) {
+  right: calc(
+    var(--page-pad) + var(--content-pad-right) + (var(--lantern-stage) * 0.04)
+  );
 }
 
 /* Shared lantern chrome (home + find) */
@@ -246,7 +255,7 @@ html.is-safari .lantern--front:hover .lantern__glow {
   pointer-events: none;
   /* Contact link bottom: page pad + content pad + logo + nav strides */
   --find-nav-contact-bottom: calc(
-    var(--page-pad) + var(--content-pad-top) + var(--logo-height) +
+    var(--page-pad) + var(--content-pad-top) + var(--logo-height) * var(--logo-scale) +
       ((var(--leading-body) - var(--leading-tight)) / 2) +
       4 * (var(--leading-body) + var(--menu-gap)) + var(--leading-tight)
   );
@@ -308,7 +317,7 @@ html.is-safari .lantern--front:hover .lantern__glow {
   z-index: 2;
 }
 
-/* Ticket checkout: keep all lanterns on the left */
+/* Ticket checkout: two lanterns on the left */
 .lanterns--checkout {
   z-index: 1;
 }
@@ -321,18 +330,6 @@ html.is-safari .lantern--front:hover .lantern__glow {
 .lanterns--checkout .lantern--front {
   left: 14vw;
   right: auto;
-}
-
-.lanterns--checkout .lantern--right-back {
-  left: 10vw;
-  right: auto;
-  bottom: 18vh;
-}
-
-.lanterns--checkout .lantern--right-front {
-  left: 16vw;
-  right: auto;
-  bottom: 14vh;
 }
 
 /* Write a wish: keep all lanterns on the left */
@@ -378,6 +375,12 @@ html.is-safari .lantern--front:hover .lantern__glow {
   .lanterns {
     right: var(--content-pad-right);
     bottom: 6vh;
+  }
+
+  .lanterns:not(.lanterns--find) {
+    right: calc(
+      var(--page-pad) + var(--content-pad-right) + (var(--lantern-stage) * 0.04)
+    );
   }
 
   .lanterns--find .lantern--back,
